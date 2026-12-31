@@ -10,6 +10,8 @@
 
 免解锁、不刷任何分区：临时把当前进程的 cred 换成 `init_cred`、SELinux 置 permissive，再由程序 `finit_module` 加载内嵌的 `kernelsu.ko`（重启即复原）。
 
+**使用教程（adb shell / Shizuku 两种方式）：[TUTORIAL.md](TUTORIAL.md)**
+
 ## 仓库内容（按版本）
 
 ```
