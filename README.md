@@ -6,7 +6,7 @@
 | 版本目录 | 内核 release | 状态 |
 |---|---|---|
 | `PJC110_15.0.0.2001(CN01)` | `5.4.254-qgki-g0be4cd886d85` | 真机实测通过：exploit 到 `cred=init_cred`、SELinux permissive、`uid=0` 全 cap；KernelSU 模块 `finit_module` 加载成功 |
-| `PJC110_15.0.0.2201(CN01)` | `5.4.254-qgki-gbf2b45819983` | 由 2201 boot.img 提取内核核对后生成（与 2001 仅内核 release 串不同），待上机验证 |
+| `PJC110_15.0.0.2201(CN01)` | `5.4.254-qgki-gbf2b45819983` | 真机实测通过：exploit 到 `cred=init_cred`、SELinux permissive、`uid=0` 全 cap；KernelSU 模块 `finit_module` 加载成功 |
 
 免解锁、不刷任何分区：临时把当前进程的 cred 换成 `init_cred`、SELinux 置 permissive，再由程序 `finit_module` 加载内嵌的 `kernelsu.ko`（重启即复原）。
 

@@ -1,28 +1,29 @@
-# PJC110_15.0.0.2001(CN01) 鈥?GhostLock54
+# PJC110_15.0.0.2001(CN01) — GhostLock54
 
-| 椤?| 鍊?|
+| 项 | 值 |
 |---|---|
-| 鏈哄瀷 | OPPO K11 5G锛圥JC110 / sm7325锛?|
-| 鐗堟湰 | PJC110_15.0.0.2001(CN01)锛圕olorOS 15 / Android 15锛?|
-| 鍐呮牳 | `5.4.254-qgki-g0be4cd886d85` |
-| 鐘舵€?| 鐪熸満瀹炴祴閫氳繃锛堜复鏃?root 鎴愬姛锛孠ernelSU 妯″潡 `finit_module` 鍔犺浇鎴愬姛锛?|
+| 机型 | OPPO K11 5G（PJC110 / sm7325） |
+| 版本 | PJC110_15.0.0.2001(CN01)（ColorOS 15 / Android 15） |
+| 内核 | `5.4.254-qgki-g0be4cd886d85` |
+| 状态 | 真机实测通过（临时 root 成功，KernelSU 模块 `finit_module` 加载成功） |
 
-## 鏂囦欢
+## 文件
 
-| 鏂囦欢 | 璇存槑 |
+| 文件 | 说明 |
 |---|---|
-| `boot.img` | 鍘熷巶 boot锛?01,326,592 B锛寁3 header锛?|
-| `ghostlock54-k11` | exploit锛宎arch64 闈欐€?ELF锛?,216,792 B锛夛紝宸插唴宓屾湰鐗堟湰 `kernelsu.ko` |
-| `kernelsu-k11.ko` | K11 婧愮爜锛坄oppo/sm7325_v_15.0.0_k11`锛? 璁惧 config 閲嶇紪鐨?KernelSU 妯″潡锛?20,088 B锛宻trip debug锛夛紝vermagic 涓烘湰鐗堟湰鍐呮牳 |
-| `src/` | 閫傞厤鍚庣殑 exploit 婧愮爜锛坄kernel_offsets.h` / `futex.c`锛?|
-| `Makefile` | `make` 鈫?鐢ㄥ悓鐩綍 `kernelsu-k11.ko` 鍐呭祵閲嶇紪 `ghostlock54-k11` |
-| `boot_extract/` | `kernel.bin`锛坮aw ARM64 Image锛夈€乣vmlinux.elf`锛坘allsyms 杩樺師锛夈€乣config.txt`锛圛KCONFIG锛?|
+| `boot.img` | 原厂 boot（201,326,592 B，v3 header） |
+| `ghostlock54-k11` | exploit，aarch64 静态 ELF（1,216,792 B），已内嵌本版本 `kernelsu.ko` |
+| `kernelsu-k11.ko` | K11 源码（`oppo/sm7325_v_15.0.0_k11`）+ 设备 config 重编的 KernelSU 模块（420,088 B，strip debug），vermagic 为本版本内核 |
+| `src/` | 适配后的 exploit 源码（`kernel_offsets.h` / `futex.c`） |
+| `Makefile` | `make` → 用同目录 `kernelsu-k11.ko` 内嵌重编 `ghostlock54-k11` |
+| `boot_extract/` | `kernel.bin`（raw ARM64 Image）、`vmlinux.elf`（kallsyms 还原）、`config.txt`（IKCONFIG） |
 
-SHA-256锛?
-- `kernelsu-k11.ko`锛歚1477E48A988B3D148D17408742F92D50DE22DFEE6C62540047ACE08FBD4CDFC4`
-- `ghostlock54-k11`锛歚14413AB3C17D34760A3EDCD9F0BD3A6527DDBD0363849CCFC9C8E520865EA1C1`
+SHA-256：
 
-## 涓婃満
+- `kernelsu-k11.ko`：`1477E48A988B3D148D17408742F92D50DE22DFEE6C62540047ACE08FBD4CDFC4`
+- `ghostlock54-k11`：`14413AB3C17D34760A3EDCD9F0BD3A6527DDBD0363849CCFC9C8E520865EA1C1`
+
+## 上机
 
 ```bat
 adb push "PJC110_15.0.0.2001(CN01)\ghostlock54-k11" /data/local/tmp/ghostlock54
@@ -31,10 +32,12 @@ adb shell chmod 755 /data/local/tmp/ghostlock54
 adb shell -t /data/local/tmp/ghostlock54 -f
 ```
 
-- 浠呬复鏃?root锛堜笉鍔犺浇妯″潡锛夛細`adb shell -t /data/local/tmp/ghostlock54 -s`
-- 鍙楠岃瘉锛歚adb shell -t /data/local/tmp/ghostlock54 --leak-only`
-- 鎴愬姛鍚庤 KernelSU Manager v3.3.2锛屾巿鏉冨悗 `su` 涓?`u:r:ksu:s0`
-- 鍦?exploit 鐨?`u:r:kernel:s0` shell 閲?`pm/cmd/am` 涓嶅彲鐢紱绂佺敤鍖呰鍦ㄦ櫘閫?adb shell 鐢?`pm disable-user --user 0 com.oplus.ota` 绛?
-## 澶囨敞
+- 仅临时 root（不加载模块）：`adb shell -t /data/local/tmp/ghostlock54 -s`
+- 只读验证：`adb shell -t /data/local/tmp/ghostlock54 --leak-only`
+- 成功后装 KernelSU Manager v3.3.2，授权后 `su` 为 `u:r:ksu:s0`
+- 在 exploit 的 `u:r:kernel:s0` shell 里 `pm/cmd/am` 不可用；禁用包请在普通 adb shell 用 `pm disable-user --user 0 com.oplus.ota` 等
 
-- 涓?2201 鐩告瘮锛氬亸绉汇€侀厤缃€佸鍑?CRC銆佸叧閿嚱鏁颁唬鐮佸畬鍏ㄤ竴鑷达紝**浠呭唴鏍?release 涓蹭笉鍚?*锛屾墍浠ヤ袱涓増鏈繀椤诲悇鐢ㄥ悇鐨?`kernelsu-k11.ko` / `ghostlock54-k11`銆?- 璇︾粏鎺ㄥ銆佹ā鍧楅噸缂栨祦绋嬨€佹牎楠岃褰曡涓婄骇鐩綍 `..\README-K11.md`銆?
+## 备注
+
+- 与 2201 相比：偏移、配置、导出 CRC、关键函数代码完全一致，**仅内核 release 串不同**，所以两个版本必须各用各的 `kernelsu-k11.ko` / `ghostlock54-k11`。
+- 详细推导、模块重编流程、校验记录见仓库根目录 `README.md`。
